@@ -45,3 +45,21 @@ describe('toSql', () => {
     expect(summarize(a)).toContain('nombre: text not null unique');
   });
 });
+
+describe('toSql: opciones', () => {
+  it.each([0, -1, NaN, Infinity, 'x' as unknown as number])('batchSize inválido (%s) produce SQL válido', (batchSize) => {
+    const sql = toSql(a, { batchSize });
+    expect(sql).toContain('insert into clientes');
+    expect(sql.match(/insert into/g)).toHaveLength(1);
+  });
+
+  it('batchSize decimal se redondea hacia abajo', () => {
+    expect(toSql(a, { batchSize: 1.9 }).match(/insert into/g)).toHaveLength(3);
+  });
+
+  it('un esquema que empieza por pg_ recibe el prefijo s_', () => {
+    const sql = toSql(a, { schema: 'pg_datos' });
+    expect(sql).toContain('create schema if not exists s_pg_datos;');
+    expect(sql).toContain('create table s_pg_datos.clientes');
+  });
+});

@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 import { parseArgs } from 'node:util';
-import { analyze, applySuggestions, readCsv, readXlsx, summarize, toSql, XlsxToPostgresError } from './index.js';
+import { analyze, applySuggestions, decodeText, readCsv, readXlsx, summarize, toSql, XlsxToPostgresError } from './index.js';
 
 const USAGE = `Uso: xlsx-to-postgres <archivo.xlsx|archivo.csv> [opciones]
 
@@ -47,7 +47,7 @@ export async function run(args: string[]): Promise<CliResult> {
   try {
     const data = await readFile(file);
     const workbook = /\.csv$/i.test(file)
-      ? readCsv(data.toString('utf8'), basename(file, extname(file)))
+      ? readCsv(decodeText(data), basename(file, extname(file)))
       : await readXlsx(data);
     let analysis = analyze(workbook);
 

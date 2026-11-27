@@ -44,6 +44,17 @@ describe('cli', () => {
     expect(r.stdout).toContain('importe numeric');
   });
 
+  it('lee CSV en windows-1252', async () => {
+    const csv = join(dir, 'latin.csv');
+    const text = 'Año;Dirección\n1;Calle Peña\n2;Plaza Mayor\n';
+    const bytes = Uint8Array.from([...text].map((c) => ({ ñ: 0xf1, ó: 0xf3 })[c as 'ñ' | 'ó'] ?? c.charCodeAt(0)));
+    await writeFile(csv, bytes);
+    const r = await run([csv]);
+    expect(r.stdout).toContain('  ano ');
+    expect(r.stdout).toContain('  direccion ');
+    expect(r.stdout).toContain("'Calle Peña'");
+  });
+
   it('errores', async () => {
     expect((await run([])).code).toBe(1);
     expect((await run([join(dir, 'no.xlsx')])).stderr).toContain('No existe');

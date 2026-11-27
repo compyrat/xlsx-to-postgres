@@ -58,8 +58,11 @@ function insertRows(t: Table, q: Qualify, size: number): string[] {
 }
 
 export function toSql(analysis: Analysis, opts: SqlOptions = {}): string {
-  const { inserts = true, batchSize = 500 } = opts;
-  const schema = opts.schema ? toIdentifier(opts.schema, 'datos') : undefined;
+  const { inserts = true } = opts;
+  const batchSize = Number.isFinite(opts.batchSize) && opts.batchSize! >= 1 ? Math.floor(opts.batchSize!) : 500;
+  let schema = opts.schema ? toIdentifier(opts.schema, 'datos') : undefined;
+  // El prefijo pg_ está reservado para los esquemas del sistema.
+  if (schema?.startsWith('pg_')) schema = `s_${schema}`;
   const q: Qualify = (name) => (schema ? `${schema}.${name}` : name);
 
   const out = [...HEADER, '', 'begin;', ''];
