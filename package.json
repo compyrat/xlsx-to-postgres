@@ -1,0 +1,56 @@
+{
+  "name": "xlsx-to-postgres",
+  "version": "0.1.0",
+  "description": "Convert Excel (.xlsx) and CSV files into PostgreSQL tables, foreign keys and INSERTs. Understands Spanish number and date formats.",
+  "license": "MIT",
+  "author": "Albert Marlet (https://albertmarlet.com)",
+  "homepage": "https://albertmarlet.com/herramientas/excel-a-sql/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/compyrat/xlsx-to-postgres.git"
+  },
+  "keywords": [
+    "excel",
+    "xlsx",
+    "csv",
+    "postgres",
+    "postgresql",
+    "sql",
+    "supabase",
+    "migration",
+    "schema",
+    "spanish"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "xlsx-to-postgres": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "read-excel-file": "^9.3.20"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "write-excel-file": "^4.1.1"
+  }
+}
