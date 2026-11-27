@@ -14,6 +14,7 @@ npx xlsx-to-postgres pedidos.xlsx > schema.sql
 - Infers `bigint`, `numeric`, `date`, `timestamp`, `boolean` or `text`, plus `NOT NULL` and `UNIQUE`.
 - Detects relations between sheets (`Pedidos.Cliente` → `clientes.nombre`) and creates the foreign keys.
 - Suggests normalisation for repeated text columns (e.g. `Estado` → table `estados`) and applies it on request.
+- Columns containing only Sí/No-like values (including SI/NO) are treated as booleans.
 - Generates batched `INSERT`s inside a transaction.
 
 ## CLI

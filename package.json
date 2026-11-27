@@ -25,9 +25,12 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/index.js"
-    }
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
+  "sideEffects": false,
   "bin": {
     "xlsx-to-postgres": "dist/bin.js"
   },
@@ -39,6 +42,8 @@
   },
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
