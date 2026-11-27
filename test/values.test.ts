@@ -82,4 +82,14 @@ describe('parseTemporal', () => {
       value: '2026-01-02 10:30:00',
     });
   });
+  it('redondea al segundo las fechas nativas con error de coma flotante', () => {
+    expect(parseTemporal(new Date(Date.UTC(2026, 10, 27, 0, 29, 59, 999)))).toEqual({
+      kind: 'timestamp',
+      value: '2026-11-27 00:30:00',
+    });
+  });
+  it('rechaza años fuera de 1–9999', () => {
+    expect(parseTemporal('01/01/0000')).toBeUndefined();
+    expect(parseTemporal('0000-01-01')).toBeUndefined();
+  });
 });

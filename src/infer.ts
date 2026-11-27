@@ -51,6 +51,8 @@ export function inferColumn(cells: Cell[]): Inferred {
       unique:
         (type === 'text' || type === 'bigint') &&
         filled.length >= 2 &&
+        // Un índice btree no admite valores enormes: más de 255 caracteres no se propone como clave.
+        (type !== 'text' || filled.every((v) => String(v).length <= 255)) &&
         new Set(filled.map(String)).size === filled.length,
     };
   };

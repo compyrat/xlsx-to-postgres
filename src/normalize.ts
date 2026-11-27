@@ -12,6 +12,7 @@ export function suggestNormalizations(tables: Table[]): Suggestion[] {
       if (c.type !== 'text' || c.unique || c.references) return;
       const values = t.rows.map((r) => r[i]).filter((v): v is string => typeof v === 'string');
       const distinct = new Set(values).size;
+      if (values.some((v) => v.length > 255)) return;
       if (values.length < 10 || distinct < 2 || distinct > values.length / 2) return;
       const base = toIdentifier(plural(c.name), c.name);
       let newTable = base;

@@ -32,7 +32,7 @@ export function analyze(workbook: Workbook): Analysis {
 
 function buildTable(source: string, name: string, header: Cell[], rows: Cell[][], warnings: Warning[]): Table {
   const cell = (r: Cell[], i: number) => r[i] ?? null;
-  const width = Math.max(header.length, ...rows.map((r) => r.length));
+  const width = rows.reduce((w, r) => Math.max(w, r.length), header.length);
   const headerWidth = header.reduce<number>((last, c, i) => (isEmpty(c) ? last : i + 1), 0);
 
   const keep: number[] = [];

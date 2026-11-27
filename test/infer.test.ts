@@ -51,6 +51,11 @@ describe('inferColumn', () => {
       mixedExample: 'n/d',
     });
   });
+  it('texto con valores de más de 255 caracteres no es unique', () => {
+    const r = inferColumn(['a'.repeat(3000), 'b'.repeat(3000)]);
+    expect(r).toMatchObject({ type: 'text', unique: false });
+    expect(inferColumn(['a'.repeat(255), 'b']).unique).toBe(true);
+  });
   it('columna vacía: texto que admite nulos', () => {
     expect(inferColumn([null, '  '])).toMatchObject({ type: 'text', values: [null, null], notNull: false });
   });

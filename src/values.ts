@@ -60,6 +60,7 @@ const pad = (n: number, width = 2) => String(n).padStart(width, '0');
 
 function build(y: number, m: number, d: number, time: number[] = []): Temporal | undefined {
   const [hh, mi, ss] = time;
+  if (y < 1 || y > 9999) return undefined;
   const dt = new Date(Date.UTC(y, m - 1, d));
   dt.setUTCFullYear(y); // Date.UTC trata los años 0–99 como 1900–1999
   if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return undefined;
@@ -81,8 +82,10 @@ function timeParts(m: RegExpExecArray): number[] {
 export function parseTemporal(c: Cell): Temporal | undefined {
   if (c instanceof Date) {
     if (Number.isNaN(c.getTime())) return undefined;
-    const time = [c.getUTCHours(), c.getUTCMinutes(), c.getUTCSeconds()];
-    return build(c.getUTCFullYear(), c.getUTCMonth() + 1, c.getUTCDate(), time.some(Boolean) ? time : []);
+    // Las fechas nativas salen de un número decimal: 00:30 puede llegar como 00:29:59.999.
+    const d = new Date(Math.round(c.getTime() / 1000) * 1000);
+    const time = [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()];
+    return build(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), time.some(Boolean) ? time : []);
   }
   if (typeof c !== 'string') return undefined;
   const s = c.trim();

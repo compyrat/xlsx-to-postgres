@@ -1,6 +1,7 @@
 import { PGlite } from '@electric-sql/pglite';
 import { describe, expect, it } from 'vitest';
 import { analyze, applySuggestions, readXlsx, toSql } from '../src/index';
+import writeXlsxFile from 'write-excel-file/node';
 import { sampleXlsx } from './fixtures';
 
 async function run(sql: string) {
@@ -42,5 +43,31 @@ describe('de Excel a Postgres', () => {
       "select count(*)::int as n from pedidos p join estados e on e.id = p.estado_id where e.nombre = 'Enviado'",
     );
     expect(joined.rows[0].n).toBe(4);
+  });
+});
+
+describe('fechas con hora', () => {
+  it('ida y vuelta por xlsx conserva los minutos exactos', async () => {
+    const rows: unknown[][] = [['Momento']];
+    const expected: string[] = [];
+    for (let i = 0; i < 3000; i++) {
+      const ms = Date.UTC(2026, 10, 27, 0, 0) + i * 7 * 60_000 + i * 86_400_000 * 0.37 - ((i * 86_400_000 * 0.37) % 60_000);
+      rows.push([{ value: new Date(ms), format: 'dd/mm/yyyy hh:mm' }]);
+      expected.push(new Date(ms).toISOString().slice(0, 16).replace('T', ' ') + ':00');
+    }
+    const buf = await writeXlsxFile([{ sheet: 'Datos', data: rows }] as never).toBuffer();
+    const a = analyze(await readXlsx(buf));
+    expect(a.tables[0].columns[0].type).toBe('timestamp');
+    expect(a.tables[0].rows.map((r) => r[0])).toEqual(expected);
+  });
+
+  it('un texto de 3000 caracteres no rompe el SQL ni la unicidad', async () => {
+    const a = analyze({
+      sheets: [{ name: 'Notas', rows: [['Texto'], ['a'.repeat(3000)], ['b'.repeat(3000)]] }],
+    });
+    expect(a.tables[0].columns[0].unique).toBe(false);
+    const db = await run(toSql(a));
+    const r = await db.query<{ n: number }>('select count(*)::int as n from notas');
+    expect(r.rows[0].n).toBe(2);
   });
 });

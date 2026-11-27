@@ -60,3 +60,11 @@ describe('analyze', () => {
     expect(() => analyze({ sheets: [{ name: 'x', rows: [] }] })).toThrow(XlsxToPostgresError);
   });
 });
+
+describe('hojas grandes', () => {
+  it('200.000 filas no desbordan la pila', () => {
+    const rows = Array.from({ length: 200_000 }, (_, i) => [i, 'x']);
+    const a = analyze({ sheets: [{ name: 'Grande', rows: [['n', 't'], ...rows] }] });
+    expect(a.tables[0].rows).toHaveLength(200_000);
+  });
+});
