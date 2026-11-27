@@ -39,6 +39,11 @@ describe('inferColumn', () => {
     expect(inferColumn(['a', 'a']).unique).toBe(false);
     expect(inferColumn(['a']).unique).toBe(false);
   });
+  it('importes, fechas y booleanos nunca son unique', () => {
+    expect(inferColumn(['1,5', '2,5']).unique).toBe(false);
+    expect(inferColumn(['01/01/2026', '02/01/2026']).unique).toBe(false);
+    expect(inferColumn(['Sí', 'No']).unique).toBe(false);
+  });
   it('valores mixtos se guardan como texto con ejemplo', () => {
     expect(inferColumn([1, 2, 3, 'n/d'])).toMatchObject({
       type: 'text',

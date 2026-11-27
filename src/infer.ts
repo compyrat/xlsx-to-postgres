@@ -47,7 +47,11 @@ export function inferColumn(cells: Cell[]): Inferred {
       type,
       values,
       notNull: cells.length > 0 && filled.length === cells.length,
-      unique: filled.length >= 2 && new Set(filled.map(String)).size === filled.length,
+      // Solo texto y enteros pueden ser claves; un importe o una fecha sin repetir es casualidad.
+      unique:
+        (type === 'text' || type === 'bigint') &&
+        filled.length >= 2 &&
+        new Set(filled.map(String)).size === filled.length,
     };
   };
 
