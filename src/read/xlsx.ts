@@ -1,6 +1,6 @@
 import readXlsxFile from 'read-excel-file/universal';
-import { XlsxToPostgresError } from '../errors';
-import type { Cell, Workbook } from '../model';
+import { XlsxToPostgresError } from '../errors.js';
+import type { Cell, Workbook } from '../model.js';
 
 /** Lee un .xlsx (en el navegador o en Node). Las fórmulas llegan con su valor calculado. */
 export async function readXlsx(input: ArrayBuffer | Blob | Uint8Array): Promise<Workbook> {

@@ -1,5 +1,5 @@
-import type { Analysis, Column, Table, Value } from './model';
-import { toIdentifier } from './names';
+import type { Analysis, Column, Table, Value } from './model.js';
+import { toIdentifier } from './names.js';
 
 export interface SqlOptions {
   /** Incluir los datos como INSERT (por defecto, sí). */

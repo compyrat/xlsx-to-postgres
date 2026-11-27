@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 import { parseArgs } from 'node:util';
-import { analyze, applySuggestions, readCsv, readXlsx, summarize, toSql, XlsxToPostgresError } from './index';
+import { analyze, applySuggestions, readCsv, readXlsx, summarize, toSql, XlsxToPostgresError } from './index.js';
 
 const USAGE = `Uso: xlsx-to-postgres <archivo.xlsx|archivo.csv> [opciones]
 

@@ -1,5 +1,5 @@
-import type { Cell, ColumnType, Value } from './model';
-import { fitsBigint, isEmpty, numberFormatFor, parseBoolean, parseNumberText, parseTemporal } from './values';
+import type { Cell, ColumnType, Value } from './model.js';
+import { fitsBigint, isEmpty, numberFormatFor, parseBoolean, parseNumberText, parseTemporal } from './values.js';
 
 export interface Inferred {
   type: ColumnType;

@@ -1,4 +1,4 @@
-import type { Cell } from './model';
+import type { Cell } from './model.js';
 
 export function isEmpty(c: Cell | undefined): boolean {
   return c === null || c === undefined || (typeof c === 'string' && c.trim() === '');

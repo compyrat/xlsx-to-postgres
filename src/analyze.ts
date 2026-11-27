@@ -1,10 +1,10 @@
-import { XlsxToPostgresError } from './errors';
-import { inferColumn } from './infer';
-import type { Analysis, Cell, Column, Table, Warning, Workbook } from './model';
-import { toIdentifier, uniqueNames } from './names';
-import { suggestNormalizations } from './normalize';
-import { detectRelations } from './relations';
-import { isEmpty } from './values';
+import { XlsxToPostgresError } from './errors.js';
+import { inferColumn } from './infer.js';
+import type { Analysis, Cell, Column, Table, Warning, Workbook } from './model.js';
+import { toIdentifier, uniqueNames } from './names.js';
+import { suggestNormalizations } from './normalize.js';
+import { detectRelations } from './relations.js';
+import { isEmpty } from './values.js';
 
 export function analyze(workbook: Workbook): Analysis {
   const warnings: Warning[] = [];

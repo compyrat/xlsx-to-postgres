@@ -1,4 +1,4 @@
-import type { Cell, Workbook } from '../model';
+import type { Cell, Workbook } from '../model.js';
 
 function detectSeparator(src: string): ';' | ',' {
   const first = (src.split(/\r?\n/, 1)[0] ?? '').replace(/"[^"]*"/g, '');

@@ -1,4 +1,4 @@
-import type { Column, Table, Warning } from './model';
+import type { Column, Table, Warning } from './model.js';
 
 /** Raíz aproximada para comparar singular/plural en castellano: clientes ~ cliente, proveedores ~ proveedor. */
 const stem = (s: string) => s.replace(/s$/, '').replace(/e$/, '');

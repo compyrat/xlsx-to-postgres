@@ -24,7 +24,7 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js"
     }
   },
@@ -38,7 +38,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -52,5 +52,6 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "write-excel-file": "^4.1.1"
-  }
+  },
+  "types": "./dist/types/index.d.ts"
 }

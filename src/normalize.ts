@@ -1,6 +1,6 @@
-import type { Analysis, Suggestion, Table } from './model';
-import { toIdentifier } from './names';
-import { orderTables } from './relations';
+import type { Analysis, Suggestion, Table } from './model.js';
+import { toIdentifier } from './names.js';
+import { orderTables } from './relations.js';
 
 export const plural = (s: string) => (/[aeiou]$/.test(s) ? `${s}s` : `${s}es`);
 
